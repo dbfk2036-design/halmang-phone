@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>숨비 할망 폰 발표</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Jua&display=swap">
+<style>
+
+  /* 귤 소다 색 (soda.css와 같은 값) */
+  :root{--bg:#EAF6FB;--band:#DDEFF7;--surface:#fff;--tang:#FF9A4D;--tang-deep:#D9580F;--tang-100:#FFE3CC;--tang-50:#FFF2E6;--acc:#B5460C;--ink:#2E2016;--ink-soft:#6E5A4B;--line:#D5E9F2;--mint:#DDF5EC;--mint-ink:#1C7A5E;--sky:#C9E3FA;--sky-ink:#1F5F99;--lemon:#FFF1B8;--lemon-ink:#7A5A00;--lav:#ECE8FF;--lav-ink:#5146B0;--shadow:0 14px 36px rgba(31,95,153,.12)}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:'Gothic A1','Malgun Gothic',sans-serif;color:var(--ink);word-break:keep-all}
+  h1,h2,h3,.jua{font-family:'Jua','Gothic A1',sans-serif;font-weight:400;line-height:1.25}
+  /* 1920×1080 무대를 창 크기에 맞춰 키우고 줄여요 (16:9 유지) */
+  #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%}
+  .slide{position:absolute;inset:0;background:var(--bg);padding:90px 120px;display:none;overflow:hidden}
+  .slide.on{display:block}
+  .eyebrow{display:inline-block;font-weight:800;font-size:34px;color:var(--acc);background:var(--tang-100);border-radius:999px;padding:8px 28px;margin-bottom:28px}
+  h2{font-size:92px;margin-bottom:40px}
+  h2 em{font-style:normal;color:var(--tang-deep)}
+  .big{font-size:46px;line-height:1.6}
+  .soft{color:var(--ink-soft)}
+  .aimark{font-size:20px;color:var(--ink-soft);text-align:center;margin-top:6px}
+  .foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;font-size:26px;color:var(--ink-soft)}
+
+  /* 표지 */
+  .cover{background:radial-gradient(circle at 78% 40%,#FFFFFF 0,rgba(255,255,255,0) 42%),var(--bg)}
+  .c0{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;height:100%}
+  .c0 h1{font-size:150px;line-height:1.1;margin:10px 0 30px}
+  .c0 h1 em{font-style:normal;color:var(--tang-deep)}
+  .c0 .tag{font-family:'Jua',sans-serif;font-size:64px;color:var(--ink);margin-bottom:20px}
+  .c0 .sub{font-size:40px;color:var(--ink-soft)}
+  .c0 .who{display:inline-block;margin-top:44px;font-size:40px;font-weight:800;background:var(--surface);border-radius:999px;padding:12px 34px;box-shadow:var(--shadow)}
+  .c0 figure{text-align:center}
+  .c0 figure img{width:560px;display:inline-block}
+
+  /* 1장 문제 */
+  .s1{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center;height:100%}
+  .menu{background:#FFF8EC;border:6px solid var(--ink);border-radius:28px;padding:36px 48px;font-size:50px;line-height:1.7;position:relative;box-shadow:var(--shadow)}
+  .menu b{display:block;font-family:'Jua';font-weight:400;font-size:58px;text-align:center;margin-bottom:8px}
+  .menu .q{position:absolute;right:-34px;top:-40px;width:110px;height:110px;border-radius:50%;background:var(--tang);font-family:'Jua';font-size:76px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(232,100,28,.35)}
+  .facts{display:grid;gap:26px;margin-top:10px}
+  .fact{background:var(--surface);border-radius:30px;padding:28px 36px;box-shadow:var(--shadow);font-size:42px;line-height:1.5}
+  .fact strong{color:var(--tang-deep)}
+  .fact small{font-size:26px;color:var(--ink-soft);white-space:nowrap}
+  .feat .soon{float:right;margin-top:12px;font-weight:800;font-size:28px;background:var(--tang-100);color:var(--acc);border-radius:999px;padding:6px 20px}
+
+  /* 2장 해결 */
+  .s2top{display:flex;align-items:center;gap:40px;margin-bottom:28px}
+  .s2top img{width:190px}
+  .s2top h2{margin:0;font-size:76px}
+  .s2top p{font-size:42px;color:var(--ink-soft);margin-top:12px}
+  .feats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .feat{background:var(--surface);border-radius:34px;padding:34px 30px;box-shadow:var(--shadow);min-height:250px}
+  .feat .n{display:inline-grid;place-items:center;width:70px;height:70px;border-radius:50%;font-family:'Jua';font-size:40px;margin-bottom:18px}
+  .feat h3{font-size:50px;margin-bottom:12px}
+  .feat p{font-size:34px;line-height:1.5;color:var(--ink-soft)}
+  .feat:nth-child(1) .n{background:var(--tang);}
+  .feat:nth-child(2) .n{background:var(--lemon);color:var(--lemon-ink)}
+  .feat:nth-child(3) .n{background:var(--mint);color:var(--mint-ink)}
+  .feat:nth-child(4) .n{background:var(--sky);color:var(--sky-ink)}
+  .promise{margin-top:28px;background:var(--tang-50);border:4px dashed var(--tang);border-radius:30px;padding:26px 40px;font-size:44px;font-weight:700;text-align:center}
+  .promise em{font-style:normal;color:var(--tang-deep)}
+
+
+  /* 4장 배운 점 */
+  .learn{display:grid;gap:30px}
+  .learn div{display:flex;align-items:center;gap:36px;background:var(--surface);border-radius:34px;padding:34px 44px;box-shadow:var(--shadow)}
+  .learn .k{flex:none;width:96px;height:96px;border-radius:50%;background:var(--tang);font-family:'Jua';font-size:54px;display:grid;place-items:center}
+  .learn p{font-size:50px;line-height:1.4}
+  .learn p small{display:block;font-size:34px;color:var(--ink-soft);margin-top:6px}
+
+  /* 5장 마무리 */
+  .s5{display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center;height:100%}
+  .s5 h2{font-size:104px;margin-bottom:34px}
+  .next{display:grid;gap:18px;margin-bottom:40px}
+  .next span{font-size:46px}
+  .next span::before{content:"→ ";color:var(--tang-deep);font-weight:800}
+  .url{font-size:40px;font-weight:800;color:var(--acc)}
+  .qr{background:#fff;border-radius:34px;padding:34px;box-shadow:var(--shadow);text-align:center}
+  .qr img{width:360px;height:360px;display:block}
+  .qr p{font-size:32px;font-weight:700;margin-top:14px}
+  .s5 .hm{width:250px;display:block;margin:0 auto 10px}
+
+  /* 넘기기 안내 */
+
+  /* 움직임: 제목은 장에 들어가면 바로, 나머지는 대본 문장에 맞춰 → 키로 하나씩 */
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+  @keyframes grow{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes wave{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-4deg)}}
+  @keyframes bob{0%,100%{transform:none}40%{transform:translateY(-16px) rotate(-5deg)}70%{transform:translateY(-4px)}}
+  @keyframes flash{0%,100%{border-color:var(--tang);box-shadow:none}50%{border-color:var(--tang-deep);box-shadow:0 0 0 12px rgba(255,154,77,.28)}}
+  .a{opacity:0}
+  .play .a{animation:.55s cubic-bezier(.2,.8,.3,1) var(--d,0s) both}
+  .play .a-rise{animation-name:rise}.play .a-pop{animation-name:pop}.play .a-grow{animation-name:grow}.play .a-fade{animation-name:fade}
+  .play .m-wave{animation:wave 1.1s ease-in-out var(--d,0s) both;transform-origin:50% 90%}
+  .play .m-bob{animation:bob .9s ease-in-out var(--d,0s) both;transform-origin:50% 100%}
+  .play .promise.a{animation:rise .55s cubic-bezier(.2,.8,.3,1) var(--d,0s) both,flash .9s ease-in-out calc(var(--d,0s) + .6s) 1}
+  /* → 키로 나오는 것: 나오기 전엔 숨기고 움직이지 않아요 */
+  .st:not(.shown){animation:none!important}
+  .st.a:not(.shown){opacity:0}
+  .learn>div{transition:opacity .4s,transform .4s}
+  .learn>div.hide{opacity:0;transform:translateY(30px)}
+  .learn>div.dim{opacity:.38}
+  @media (prefers-reduced-motion:reduce){.a{opacity:1}.play .a,.play .m-wave,.play .m-bob,.play .promise.a{animation:none}.learn>div{transition:none}}
+
+  /* 3장 시연 영상 (직접 발표할 때: → 재생, 끝나면 → 다음 장, 스페이스 멈춤, M 소리) */
+  .demo{padding:0;background:#EAF6FB}
+  .demo video{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#EAF6FB}
+  /* 조작 안내는 발표 중에 보이지 않게 숨겨요 (쓰는 법은 docs/발표대본_3.md) */
+  #hint{display:none;position:fixed;right:18px;bottom:14px;color:#9FB6C0;font:14px 'Gothic A1',sans-serif;opacity:.8}
+  @media print{#hint{display:none}}
+
+:root{color-scheme:light dark;--p:light-dark(#fff,#16232A);--t:light-dark(#2E2016,#FFF6EC);--s:light-dark(#6E5A4B,#B9CBD3);--r:light-dark(#DDEFF7,#2A3D47);--hot:light-dark(#B5460C,#FF9A4D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{height:100%}
+body{background:var(--p);color:var(--t);overflow:hidden;display:flex;flex-direction:column}
+button{font:700 16px 'Gothic A1',sans-serif;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#view{position:relative;flex:none;width:100%;aspect-ratio:16/9;max-height:52%;overflow:hidden;background:#EAF6FB;color:#2E2016}
+#top{flex:none;padding:12px 16px 0}
+#clock{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#time{font:400 34px/1 'Jua',sans-serif;font-variant-numeric:tabular-nums}
+#pace{font-size:15px;font-weight:700;color:var(--s);text-align:right}
+#pace.late{color:var(--hot)}
+#bar{position:relative;display:flex;gap:2px;height:8px;margin-top:10px}
+#bar i{background:var(--r);border-radius:2px}
+#bar i.now{background:#FF9A4D}
+#bar b{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--t)}
+#say{flex:1;min-height:0;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;cursor:pointer}
+#say>div{margin-block:auto}
+#where{font-size:15px;font-weight:700;color:var(--hot);margin-bottom:8px}
+#line{font-size:clamp(25px,7.4vw,38px);font-weight:700;line-height:1.42}
+#tip{font-size:15px;color:var(--s);margin-top:10px;line-height:1.5}
+#next{font-size:16px;color:var(--s);margin-top:16px;line-height:1.5}
+.only #view{display:none}.only #line{font-size:clamp(32px,9.4vw,52px)}
+#ctl{flex:none;display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:0 16px}
+#back{background:var(--r);border-radius:16px}
+#go{background:#FF9A4D;color:#2E2016;border-radius:16px;min-height:64px;font-size:21px;font-weight:800}
+#sub{flex:none;display:flex;justify-content:space-between;padding:2px 16px 6px}
+#sub button{font-size:15px;color:var(--s);padding:0 4px}
+/* 가로로 눕히면 슬라이드만 */
+@media(orientation:landscape) and (max-height:520px){
+ body:not(.only){background:#16232A}
+ body:not(.only) #view{display:block;height:100%;max-height:none;aspect-ratio:auto;background:#16232A}
+ body:not(.only) :is(#top,#say,#ctl,#sub){display:none}
+}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+
+  <!-- 0. 표지 -->
+  <section class="slide cover" aria-label="표지">
+    <div class="c0">
+      <div>
+        <span class="eyebrow">혼저옵서, 제주어</span>
+        <h1>숨비 할망 <em>Agent</em></h1>
+        <p class="tag">지금 필요한 제주어, 할망이 알려 줘요</p>
+        <p class="sub">뜻을 확인한 단어장으로 답하는 제주어 길동무</p>
+        <p class="who">발표 · 오예린</p>
+      </div>
+      <figure><img src="hello.png" alt="손을 흔드는 숨비 할망"><figcaption class="aimark">AI로 만든 그림</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 1. 문제 (25초) -->
+  <section class="slide" aria-label="1장 문제">
+    <div class="s1">
+      <div>
+        <span class="eyebrow">문제</span>
+        <h2>메뉴판 앞에서<br><em>멈칫하는</em> 지은</h2>
+        <div class="facts">
+          <div class="fact">제주 여행자 지은은 메뉴판과 가게 인사의 <strong>뜻을 몰라</strong> 멈칫해요.</div>
+          <div class="fact">제주어는 2010년 유네스코가 정한 <strong>소멸 위기 언어</strong><br>(5단계 중 4단계)예요. <small>출처: 한겨레 보도</small></div>
+          <div class="fact">아무 AI에게 물으면 그럴듯한 말을 <strong>지어낼 수</strong> 있어요.</div>
+        </div>
+      </div>
+      <div class="menu" aria-hidden="true">
+        <span class="q">?</span>
+        <b>오늘의 메뉴</b>
+        몸국<br>빙떡<br>고기국수<br>지름떡
+      </div>
+    </div>
+    <div class="foot"><span>숨비 할망 Agent · 혼저옵서, 제주어</span><span>2 / 6</span></div>
+  </section>
+
+  <!-- 2. 해결 (25초) -->
+  <section class="slide" aria-label="2장 해결">
+    <div class="s2top">
+      <figure><img src="hello.png" alt="손을 흔드는 숨비 할망"><figcaption class="aimark">AI로 만든 그림</figcaption></figure>
+      <div>
+        <span class="eyebrow">해결</span>
+        <h2>숨비 할망, <em>지금 필요한 제주어</em>를 알려 줘요</h2>
+        <p>휴대폰과 컴퓨터에서 여는 웹사이트와 안드로이드 앱</p>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="feat"><span class="n">1</span><h3>질문 4개</h3><p>네 가지만 고르면 나에게 맞는 말 3개</p></div>
+      <div class="feat"><span class="n">2</span><h3>있는 곳 고르기</h3><p>식당·시장·바다 등 그 자리에서 쓰는 말</p></div>
+      <div class="feat"><span class="n">3</span><h3>할망에게 물어보기</h3><p>모르는 말을 물으면 단어장에서 찾아 답</p></div>
+      <div class="feat"><span class="n">4</span><span class="soon">준비 중</span><h3>사진 읽기</h3><p>메뉴판 사진 속 글자를 읽고 뜻 카드로</p></div>
+    </div>
+    <div class="promise">뜻을 확인한 <em>단어장 100개</em> 안에서만 답하고, 없는 말은 지어내지 않아요.</div>
+    <div class="foot"><span>숨비 할망 Agent · 혼저옵서, 제주어</span><span>3 / 6</span></div>
+  </section>
+
+  <!-- 3. 시연 영상 (약 57초) -->
+  <section class="slide demo" aria-label="3장 시연">
+    <video id="demov" src="demo-video.mp4" preload="auto" playsinline disablepictureinpicture disableremoteplayback></video>
+    
+  </section>
+
+  <!-- 4. 배운 점 (25초) -->
+  <section class="slide" aria-label="4장 배운 점">
+    <span class="eyebrow">배운 점</span>
+    <h2>만들면서 <em>배운 점</em> 3가지</h2>
+    <div class="learn">
+      <div><span class="k">1</span><p>지어내지 않게 막는 설계가 중요했어요<small>단어장 안에서만 답하기, 뜻 확인 표시, 모르면 모른다고 말하기</small></p></div>
+      <div><span class="k">2</span><p>뜻을 사전으로 하나씩 확인하는 데 시간이 오래 걸렸어요<small>80개는 사전, 20개는 믿을 만한 자료를 찾아 직접 확인</small></p></div>
+      <div><span class="k">3</span><p>작게 먼저 만들어 확인하는 게 중요했어요<small>그래서 단어 100개로 시험 버전부터 만들었어요</small></p></div>
+    </div>
+    <div class="foot"><span>숨비 할망 Agent · 혼저옵서, 제주어</span><span>5 / 6</span></div>
+  </section>
+
+  <!-- 5. 마무리 (15초) -->
+  <section class="slide" aria-label="5장 마무리">
+    <div class="s5">
+      <div>
+        <span class="eyebrow">마무리</span>
+        <h2>혼저옵서예,<br><em>할망이 기다리고 있어요</em></h2>
+        <div class="next"><span>단어를 더 늘려요</span><span>AI를 정식으로 연결해 사진 읽기를 열어요</span></div>
+        <p class="url">jeju-halmang-agent.vercel.app</p>
+      </div>
+      <div>
+        <img class="hm" src="good.png" alt="엄지를 든 숨비 할망">
+        <div class="qr"><img src="qr-site.svg" alt="숨비 할망 웹사이트 QR 코드"><p>휴대폰으로 열어 보세요</p></div>
+      </div>
+    </div>
+    <div class="foot"><span>숨비 할망 Agent · 혼저옵서, 제주어</span><span>6 / 6</span></div>
+  </section>
+
+</div>
+</div>
+<div id="top"><div id="clock"><span id="time">0:00</span><span id="pace">3분 안에 끝내기</span></div><div id="bar"></div></div>
+<div id="say"><div><p id="where"></p><p id="line" aria-live="polite"></p><p id="tip"></p><p id="next"></p></div></div>
+<div id="ctl"><button id="back">이전</button><button id="go">발표 시작</button></div>
+<div id="sub"><button id="mode">대본만 크게</button><button id="reset">처음부터</button></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+// 장 이름, 목표 시간(초): 대본에 적힌 값
+const P=[['표지',7],['문제',22],['해결',18],['시연 영상',57],['배운 점',19],['마무리',15]];
+// [장, 움직임 단계, 읽을 문장, 도움말]
+const L=[
+[0,0,'안녕하세요. 숨비 할망 에이전트를 발표할 오예린입니다.'],
+[0,1,'혼저옵서예!','할망이 손을 흔들 때 밝게 말해요'],
+[1,0,'제주 여행자 지은 씨가 식당에 들어왔어요.'],
+[1,1,'그런데 메뉴판도, 가게 인사도 뜻을 몰라 멈칫해요.'],
+[1,2,'제주어는 이천십 년, 유네스코가 소멸 위기 언어 오 단계 중 사 단계로 분류했어요.','"이천십 년," 뒤에서 한 번 쉬어요'],
+[1,3,'아무 에이아이에게 물으면 그럴듯한 말을 지어낼 수도 있어요.'],
+[2,0,'그래서 숨비 할망을 만들었어요.'],
+[2,1,'질문 네 개, 있는 곳 고르기, 할망에게 물어보기, 사진 읽기로 제주어를 알려 줘요.'],
+[2,2,'뜻을 확인한 단어장 백 개 안에서만 답하고, 없는 말은 지어내지 않아요.'],
+[3,0,'말하지 않고 영상을 보여 줘요','영상 속 목소리가 설명해요'],
+[4,1,'첫째, 지어내지 않게 막는 설계가 중요했어요.'],
+[4,2,'둘째, 뜻을 사전으로 하나씩 확인하는 데 시간이 오래 걸렸어요.'],
+[4,3,'셋째, 작게 먼저 만들어 확인하는 게 중요했어요. 그래서 단어 백 개로 시험 버전부터 만들었어요.'],
+[5,0,'혼저옵서예, 할망이 기다리고 있어요.'],
+[5,1,'앞으로 단어를 더 늘리고, 에이아이를 정식으로 연결해 사진 읽기를 열 거예요.'],
+[5,2,'큐알로 들어와 보세요. 감사합니다.','할망이 엄지를 들썩일 때 "감사합니다"']];
+const LIMIT=180,ends=P.map((p,k)=>P.slice(0,k+1).reduce((a,x)=>a+x[1],0));
+const S=[...document.querySelectorAll('.slide')],V=$('demov'),stage=$('stage'),cards=[...document.querySelectorAll('.learn>div')];
+let n=-1,start=0,end=0,slide=-1,last=0,lock=null; // n=-1: 시작 전, n=L.length: 끝
+
+const fit=()=>{const r=$('view').getBoundingClientRect();if(r.width)stage.style.transform=`translate(-50%,-50%) scale(${Math.min(r.width/1920,r.height/1080)})`};
+const ro=new ResizeObserver(fit);ro.observe($('view'));
+
+[[0,'.c0 h1','a-rise',0,0],[0,'.c0 figure img','m-wave',0,1],
+[1,'.menu','a-grow',0,0],[1,'.menu .q','a-pop',.5,0],[1,'.fact:nth-child(1)','a-rise',0,1],[1,'.fact:nth-child(2)','a-rise',0,2],[1,'.fact:nth-child(3)','a-rise',0,3],
+[2,'.s2top','a-rise',0,0],[2,'.feat:nth-child(1)','a-rise',0,1],[2,'.feat:nth-child(2)','a-rise',.15,1],[2,'.feat:nth-child(3)','a-rise',.3,1],[2,'.feat:nth-child(4)','a-rise',.45,1],[2,'.promise','a-x',0,2],
+[5,'.s5 h2','a-rise',0,0],[5,'.next span:nth-child(1)','a-rise',0,1],[5,'.next span:nth-child(2)','a-rise',.4,1],[5,'.url','a-fade',0,2],[5,'.s5 > div:last-child','a-rise',.1,2],[5,'.hm','m-bob',.8,2]
+].forEach(([k,q,c,d,s])=>{const e=S[k].querySelector(q);e.style.setProperty('--d',d+'s');e.classList.add(c);if(c[0]!=='m')e.classList.add('a');if(s){e.classList.add('st');e.dataset.s=s}});
+
+$('bar').innerHTML=P.map(p=>`<i style="flex:${p[1]} 0 0"></i>`).join('')+`<i style="flex:${LIMIT-ends[5]} 0 0;opacity:.45"></i><b></b>`;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const only=()=>document.body.classList.contains('only');
+
+function tick(){
+ const t=start?((end||Date.now())-start)/1000:0;
+ $('time').textContent=mmss(t);
+ $('bar').querySelector('b').style.left=Math.min(100,t/LIMIT*100)+'%';
+ const p=$('pace');
+ if(!start){p.textContent='3분 안에 끝내기';p.className='';return}
+ if(end){p.textContent=t<=LIMIT?'3분 안에 끝났어요':'3분을 '+Math.ceil(t-LIMIT)+'초 넘겼어요';p.className=t<=LIMIT?'':'late';return}
+ const over=t-ends[L[n][0]];
+ p.textContent=t>LIMIT?'3분이 지났어요':over>0?Math.ceil(over)+'초 늦어요':'이 장은 '+mmss(ends[L[n][0]])+'까지';
+ p.className=over>0?'late':'';
+}
+function play(){V.muted=false;V.play().catch(()=>{$('tip').textContent='영상이 안 나오면 "이전"을 누르고 다시 넘겨 보세요'})}
+function render(){
+ const done=n>=L.length,c=L[Math.max(0,Math.min(n,L.length-1))],k=c[0],fresh=k!==slide;
+ S.forEach((s,j)=>s.classList.toggle('on',j===k));
+ S[k].querySelectorAll('.st').forEach(e=>e.classList.toggle('shown',+e.dataset.s<=c[1]));
+ if(k===4)cards.forEach((e,j)=>{e.classList.toggle('hide',j>=c[1]);e.classList.toggle('dim',j<c[1]-1)});
+ if(fresh){S[k].classList.remove('play');void S[k].offsetWidth;S[k].classList.add('play');V.pause();try{V.currentTime=0}catch(e){}if(k===3&&!only())play();slide=k}
+ [...$('bar').querySelectorAll('i')].forEach((e,j)=>e.classList.toggle('now',n>=0&&j===k));
+ $('where').textContent=n<0?'준비':done?'끝':`${P[k][0]} · ${Math.min(n+1,L.length)}/${L.length}`;
+ $('line').textContent=n<0?'버튼을 누르면 시간이 시작돼요':done?'수고했어요!':c[2];
+ $('tip').textContent=n<0?'슬라이드와 대본이 함께 넘어가요. 가로로 눕히면 슬라이드만 크게 보여요.':done?'"처음부터"를 누르면 다시 연습할 수 있어요.':
+  only()&&(k===3||n===10)?(k===3?'컴퓨터에서 → 키를 두 번 눌러요 (장 넘기기, 영상 재생)':'컴퓨터에서 → 키를 두 번 눌러요 (장 넘기기, 첫째 카드)'):c[3]||'';
+ const x=L[n+1];
+ $('next').textContent=done?'':x?(n<0?'첫 문장: ':'다음: ')+x[2]:'마지막 문장이에요';
+ $('go').textContent=n<0?'발표 시작':done?'처음부터':n===L.length-1?'발표 끝':'다음';
+ $('back').disabled=n<1;$('back').style.opacity=n<1?.4:1;
+ $('say').scrollTop=0;tick();
+}
+async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function reset(){n=-1;start=end=0;slide=-1;try{lock&&lock.release()}catch(e){}lock=null;render()}
+function go(d){
+ const now=Date.now();if(now-last<350)return;last=now; // 두 번 눌림 막기
+ if(d<0){if(n<1)return;n--;end=0;return render()}
+ if(n>=L.length)return reset();
+ if(n<0){start=now;awake()}
+ n++;if(n>=L.length)end=now;render();
+}
+$('go').onclick=()=>go(1);$('back').onclick=()=>go(-1);$('say').onclick=()=>{if(n>=0&&n<L.length)go(1)};
+$('view').onclick=e=>go(n>0&&e.clientX<innerWidth*.3?-1:1);
+$('reset').onclick=reset;
+$('mode').onclick=()=>{const o=document.body.classList.toggle('only');$('mode').textContent=o?'슬라이드도 보기':'대본만 크게';if(slide===3){if(o)V.pause();else play()}render();fit()};
+V.addEventListener('ended',()=>{if(n>=0&&L[n]&&L[n][0]===3){$('line').textContent='영상이 끝났어요';$('tip').textContent='"다음"을 누르고 이어서 말해요'}});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&start&&!end)awake()});
+setInterval(tick,250);
+// 발표 중 끊기지 않게 영상을 미리 받아 둬요
+fetch('demo-video.mp4').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(slide!==3||n<0)V.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}))}).catch(()=>{});
+render();
+}
+</script>
+</body>
+</html>
